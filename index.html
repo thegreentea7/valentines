@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Valentine's Day Invitation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+    }
+    #yesBtn {
+      background-color: green;
+      font-size: 16px;
+      transition: font-size 0.15s ease;
+    }
+    #noBtn {
+      background-color: red;
+      font-size: 16px;
+      min-width: 160px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="screenQuestion">
+  <img
+    src="https://i.pinimg.com/originals/cf/db/e5/cfdbe5e2548aae7edb3dda73c2937faf.gif"
+  />
+  <h1>Ты будешь моей валентинкой? 💘</h1>
+  <div>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<div class="container" id="screenYes" style="display:none;">
+  <img src="https://i.pinimg.com/originals/a8/05/94/a80594f73aed7e81210600330bea0085.gif" />
+  <div style="font-size:48px;color:pink;font-weight:bold;">
+    Ураааааа 💖🎉
+  </div>
+</div>
+
+<script>
+  const NO_PHRASES = [
+    "Ты уверен?",
+    "Милый, пожалуйста? 🥺",
+    "Но мы такие милые вместе! 💕",
+    "Всего один шанс",
+    "Не разбивай моё сердечко :с",
+    "Может быть попробуем?",
+    "Пожалуйста, не делай этого, я хрупкая",
+  ];
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const screenQuestion = document.getElementById("screenQuestion");
+  const screenYes = document.getElementById("screenYes");
+
+  let noClicks = 0;
+
+  noBtn.addEventListener("click", () => {
+    noClicks++;
+
+    // Unlimited growth of YES button
+    const newSize = 16 + noClicks * 20;
+    yesBtn.style.fontSize = newSize + "px";
+
+    // Change NO button text
+    const idx = Math.min(noClicks - 1, NO_PHRASES.length - 1);
+    noBtn.textContent = NO_PHRASES[idx];
+  });
+
+  yesBtn.addEventListener("click", () => {
+    screenQuestion.style.display = "none";
+    screenYes.style.display = "flex";
+  });
+</script>
+
+</body>
+</html>
